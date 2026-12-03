@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { useT } from "@/lib/i18n";
 import { effectivePrice, formatAED, isOnSale, percentOff, sizeLine, type Product } from "@/lib/products";
+import { productImage } from "@/lib/product-images";
 import { BottlePlaceholder } from "./BottlePlaceholder";
 
 export function PriceBlock({ p, large = false }: { p: Product; large?: boolean }) {
@@ -22,11 +23,12 @@ export function ProductCard({ p }: { p: Product }) {
   const { add } = useCart();
   const { t } = useT();
   const sale = isOnSale(p);
+  const img = productImage(p);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
       <Link to="/product/$id" params={{ id: String(p.id) }} className="relative block aspect-square overflow-hidden">
-        {p.image_url ? (
-          <img src={p.image_url} alt={`${p.brand} ${p.name}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        {img ? (
+          <img src={img} alt={`${p.brand} ${p.name}`} loading="lazy" className="h-full w-full bg-white object-contain p-2 transition-transform duration-500 group-hover:scale-105" />
         ) : (
           <BottlePlaceholder brand={p.brand} />
         )}
