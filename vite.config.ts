@@ -9,10 +9,18 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages build (only when GITHUB_PAGES=true, set by .github/workflows/pages.yml).
+// Lovable's own build never sets it, so Lovable hosting is unchanged.
+const pages = process.env["GITHUB_PAGES"] === "true";
+const pagesBase = process.env["PAGES_BASE"] || "/belca-perfume-boutique/";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // GitHub Pages only serves static files: build a single-page app shell instead of SSR.
+    ...(pages ? { spa: { enabled: true } } : {}),
   },
+  ...(pages ? { vite: { base: pagesBase } } : {}),
 });

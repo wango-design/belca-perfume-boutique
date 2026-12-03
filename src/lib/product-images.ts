@@ -28,5 +28,5 @@ const BUNDLED = new Set<number>([
 /** The image to show: an uploaded image first, then the bundled photo, else null (placeholder). */
 export function productImage(p: Pick<Product, "id" | "image_url">): string | null {
   if (p.image_url) return p.image_url;
-  return BUNDLED.has(p.id) ? `/products/${p.id}.jpg` : null;
+  return BUNDLED.has(p.id) ? `${import.meta.env.BASE_URL}products/${p.id}.jpg` : null;
 }

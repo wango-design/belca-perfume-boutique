@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile || bun install
+      - name: Build single-page app
+        env:
+          GITHUB_PAGES: "true"
+          PAGES_BASE: /${{ github.event.repository.name }}/
+        run: bun run build
+      - name: Collect static files
+        run: |
+          set -e
+          echo "Build output:"; find dist .output -maxdepth 3 -name "*.html" 2>/dev/null || true
+          SHELL_FILE=$(find dist .output -name "_shell.html" 2>/dev/null | head -1)
+          [ -z "$SHELL_FILE" ] && SHELL_FILE=$(find dist .output -path "*client*" -name "index.html" 2>/dev/null | head -1)
+          [ -z "$SHELL_FILE" ] && { echo "No app shell found"; exit 1; }
+          SRC=$(dirname "$SHELL_FILE")
+          echo "Using $SRC"
+          mkdir -p site && cp -r "$SRC"/. site/
+          cp "$SHELL_FILE" site/index.html
+          cp "$SHELL_FILE" site/404.html
+          touch site/.nojekyll
+          ls site | head -30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
