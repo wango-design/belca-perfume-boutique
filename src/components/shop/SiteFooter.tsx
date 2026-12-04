@@ -73,7 +73,7 @@ export function SiteFooter() {
 export function WhatsAppFloat() {
   return (
     <a href={whatsappLink("Hello Belca Perfumes, I have a question.")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 end-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-xl transition-transform hover:scale-105">
+      className="fixed bottom-5 end-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-whatsapp text-whatsapp-foreground shadow-xl transition-transform hover:scale-105">
       <WhatsAppIcon className="h-7 w-7" />
     </a>
   );

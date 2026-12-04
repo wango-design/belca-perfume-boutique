@@ -95,15 +95,15 @@
   --muted-foreground: oklch(0.45 0 0);
   --accent: oklch(0.95 0 0);
   --accent-foreground: oklch(0.12 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.12 0 0);
+  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.9 0 0);
   --input: oklch(0.88 0 0);
   --ring: oklch(0.12 0 0);
   --gold: oklch(0.82 0 0);
   --plum-soft: oklch(0.96 0 0);
   --sale: oklch(0.12 0 0);
-  --whatsapp: oklch(0.72 0.17 150);
+  --whatsapp: oklch(0.12 0 0);
   --whatsapp-foreground: oklch(1 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
