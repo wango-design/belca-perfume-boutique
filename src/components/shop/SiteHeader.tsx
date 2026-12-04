@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 import { useT } from "@/lib/i18n";
-import { brandsByType, filterProducts, productsQuery, sizeLine } from "@/lib/products";
+import { brandsByType, filterProducts, hasMatches, productsQuery, sizeLine } from "@/lib/products";
+import { toFilters } from "@/lib/shop-search";
 import { SITE, whatsappLink } from "@/lib/site-config";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "./icons";
 
@@ -94,7 +95,8 @@ function BrandColumns({ onPick }: { onPick?: () => void }) {
 
 function useNavItems() {
   const { t } = useT();
-  return [
+  const { data = [] } = useQuery(productsQuery);
+  const items = [
     { label: t("men"), search: { gender: "Men" } },
     { label: t("women"), search: { gender: "Women" } },
     { label: t("unisex"), search: { gender: "Unisex" } },
@@ -102,6 +104,8 @@ function useNavItems() {
     { label: t("arabic"), search: { type: "Arabic" } },
     { label: t("onSale"), search: { flag: "sale" } },
   ];
+  // Hide links that would open an empty page (e.g. On Sale before any sale price is set).
+  return data.length ? items.filter((n) => hasMatches(data, toFilters(n.search))) : items;
 }
 
 export function SiteHeader() {

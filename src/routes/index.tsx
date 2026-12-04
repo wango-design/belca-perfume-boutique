@@ -4,7 +4,8 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductRow, SectionHeading } from "@/components/shop/ProductRow";
-import { pick, productsQuery, topBrands } from "@/lib/products";
+import { hasMatches, pick, productsQuery, topBrands } from "@/lib/products";
+import { toFilters } from "@/lib/shop-search";
 import { useT } from "@/lib/i18n";
 import { ContactBlock } from "@/components/shop/ContactBlock";
 
@@ -88,7 +89,8 @@ function Hero() {
 
 function CategoryTiles() {
   const { t } = useT();
-  const tiles = [
+  const { data } = useSuspenseQuery(productsQuery);
+  const all = [
     { label: t("sale"), search: { flag: "sale" }, glyph: "%" },
     { label: t("newArrivals"), search: { flag: "new" }, glyph: "✦" },
     { label: t("bestSellers"), search: { flag: "best" }, glyph: "★" },
@@ -98,6 +100,8 @@ function CategoryTiles() {
     { label: t("arabic"), search: { type: "Arabic" }, glyph: "ع" },
     { label: t("designer"), search: { type: "Designer" }, glyph: "D" },
   ];
+  // Only show categories that have perfumes in them.
+  const tiles = all.filter((c) => hasMatches(data, toFilters(c.search)));
   return (
     <section className="mx-auto max-w-7xl px-4 py-8">
       <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2 lg:justify-between">
@@ -137,9 +141,9 @@ function Home() {
     <>
       <CategoryTiles />
       <Hero />
-      <ProductRow title={t("trending")} products={sections.trending} search={{ flag: "trending" }} />
+      <ProductRow title={t("trending")} products={sections.trending} search={hasMatches(data, { flag: "trending" }) ? { flag: "trending" } : {}} />
 
-      <section className="mx-auto max-w-7xl px-4 py-10">
+      {data.some((p) => p.price_aed != null) && <section className="mx-auto max-w-7xl px-4 py-10">
         <SectionHeading title={t("shopByPrice")} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {[100, 200, 300, 500, 1000].map((n) => (
@@ -150,9 +154,9 @@ function Home() {
             </Link>
           ))}
         </div>
-      </section>
+      </section>}
 
-      <ProductRow title={t("bestSellers")} products={sections.best} search={{ flag: "best" }} />
+      <ProductRow title={t("bestSellers")} products={sections.best} search={hasMatches(data, { flag: "best" }) ? { flag: "best" } : { type: "Designer" }} />
       <ProductRow title={t("newArrivals")} products={newest} search={{ sort: "newest" }} />
       <ProductRow title={t("arabianFav")} products={sections.arabic} search={{ type: "Arabic" }} />
 

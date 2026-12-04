@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { DEFAULT_GENDER } from "./product-gender";
 
 export type Product = {
   id: number;
@@ -17,6 +18,11 @@ export type Product = {
   is_trending: boolean;
   created_at: string;
 };
+
+/** True when at least one product matches these shop filters (used to hide empty links). */
+export function hasMatches(list: Product[], f: ShopFilters): boolean {
+  return filterProducts(list, f).length > 0;
+}
 
 /**
  * Catalogue rules: the shop sells single perfumes only, one listing per scent.
@@ -38,6 +44,7 @@ export const productsQuery = queryOptions({
       .filter((p) => isListed(p))
       .map((p) => ({
         ...p,
+        gender: p.gender ?? DEFAULT_GENDER[p.id] ?? null,
         price_aed: p.price_aed == null ? null : Number(p.price_aed),
         sale_price_aed: p.sale_price_aed == null ? null : Number(p.sale_price_aed),
       })) as Product[];

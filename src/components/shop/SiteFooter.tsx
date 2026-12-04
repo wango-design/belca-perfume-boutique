@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { hasMatches, productsQuery } from "@/lib/products";
 import { SITE, whatsappLink } from "@/lib/site-config";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "./icons";
 
@@ -9,6 +11,8 @@ const PAY = ["Visa", "Mastercard", "Apple Pay", "Google Pay", "Cash on delivery"
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
+  const { data = [] } = useQuery(productsQuery);
+  const show = (flag: string) => !data.length || hasMatches(data, { flag });
   return (
     <footer className="mt-16 border-t gold-rule bg-secondary">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -34,9 +38,9 @@ export function SiteFooter() {
           <h3 className="mb-4 font-serif text-xl">Quick links</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/brands" className="hover:text-primary">All brands</Link></li>
-            <li><Link to="/shop" search={{ flag: "best" }} className="hover:text-primary">Best sellers</Link></li>
-            <li><Link to="/shop" search={{ flag: "new" }} className="hover:text-primary">New arrivals</Link></li>
-            <li><Link to="/shop" search={{ flag: "sale" }} className="hover:text-primary">On sale</Link></li>
+            {show("best") && <li><Link to="/shop" search={{ flag: "best" }} className="hover:text-primary">Best sellers</Link></li>}
+            {show("new") && <li><Link to="/shop" search={{ flag: "new" }} className="hover:text-primary">New arrivals</Link></li>}
+            {show("sale") && <li><Link to="/shop" search={{ flag: "sale" }} className="hover:text-primary">On sale</Link></li>}
             <li><Link to="/info/$page" params={{ page: "contact" }} className="hover:text-primary">Contact us</Link></li>
           </ul>
         </div>
