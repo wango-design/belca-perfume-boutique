@@ -60,16 +60,16 @@ function Hero() {
     <section className="relative overflow-hidden" aria-roledescription="carousel" aria-label="Featured collections">
       {SLIDES.map((s, idx) => (
         <div key={s.title} className={`bg-linear-to-br ${s.tone} ${idx === i ? "block" : "hidden"}`} aria-hidden={idx !== i}>
-          <div className="mx-auto grid min-h-[340px] max-w-7xl items-center gap-6 px-6 py-12 sm:min-h-[440px] md:grid-cols-[1fr_auto]">
+          <div className="mx-auto grid min-h-[200px] max-w-7xl items-center gap-6 px-6 py-8 sm:min-h-[260px] md:grid-cols-[1fr_auto]">
             <div className={`max-w-xl ${s.fg}`}>
               <p className="mb-3 text-xs uppercase tracking-[0.4em] text-gold">{s.eyebrow}</p>
-              <h1 className="font-serif text-5xl leading-none sm:text-7xl">{s.title}</h1>
+              <h1 className="font-serif text-4xl leading-none sm:text-5xl">{s.title}</h1>
               <p className="mt-4 text-base opacity-80 sm:text-lg">{s.text}</p>
-              <Link to="/shop" search={s.search} className="mt-8 inline-block rounded-full border border-gold bg-gold px-7 py-3 text-sm font-semibold text-foreground transition hover:bg-transparent hover:text-gold">
+              <Link to="/shop" search={s.search} className="mt-6 inline-block rounded-full border border-gold bg-gold px-7 py-3 text-sm font-semibold text-foreground transition hover:bg-transparent hover:text-gold">
                 Shop the collection
               </Link>
             </div>
-            <div className="hidden h-64 md:block"><DecorBottles /></div>
+            <div className="hidden h-44 md:block"><DecorBottles /></div>
           </div>
         </div>
       ))}
@@ -103,11 +103,11 @@ function CategoryTiles() {
   // Only show categories that have perfumes in them.
   const tiles = all.filter((c) => hasMatches(data, toFilters(c.search)));
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8">
+    <section className="mx-auto max-w-7xl px-4 py-4">
       <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2 lg:justify-between">
         {tiles.map((c, idx) => (
-          <Link key={c.label} to="/shop" search={c.search} className="group flex w-20 shrink-0 flex-col items-center gap-2 sm:w-24">
-            <span className={`flex aspect-square w-full items-center justify-center rounded-full border-2 border-gold font-serif text-3xl transition-transform group-hover:scale-105 ${idx % 2 ? "bg-plum-soft text-primary" : "bg-primary text-gold"}`}>{c.glyph}</span>
+          <Link key={c.label} to="/shop" search={c.search} className="group flex w-16 shrink-0 flex-col items-center gap-1.5 sm:w-20">
+            <span className={`flex aspect-square w-full items-center justify-center rounded-full border-2 border-gold font-serif text-2xl transition-transform group-hover:scale-105 ${idx % 2 ? "bg-plum-soft text-primary" : "bg-primary text-gold"}`}>{c.glyph}</span>
             <span className="text-center text-xs font-medium">{c.label}</span>
           </Link>
         ))}
@@ -127,7 +127,7 @@ function Home() {
   const { data } = useSuspenseQuery(productsQuery);
   const { t } = useT();
   const sections = useMemo(() => ({
-    trending: pick(data, (p) => p.is_trending, (p) => p.category === "Perfume"),
+    trending: pick(data, (p) => p.is_trending, (p) => p.price_aed != null),
     best: pick(data, (p) => p.is_best_seller, (p) => p.brand_type === "Designer"),
     arabic: data.filter((p) => p.brand_type === "Arabic").slice(0, 12),
     brands: topBrands(data, 12),
@@ -140,8 +140,8 @@ function Home() {
   return (
     <>
       <CategoryTiles />
-      <Hero />
       <ProductRow title={t("trending")} products={sections.trending} search={hasMatches(data, { flag: "trending" }) ? { flag: "trending" } : {}} />
+      <Hero />
 
       {data.some((p) => p.price_aed != null) && <section className="mx-auto max-w-7xl px-4 py-10">
         <SectionHeading title={t("shopByPrice")} />
