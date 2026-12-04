@@ -1,8 +1,8 @@
 [build]
   # Build the site as a static single-page app (same as the GitHub Pages build).
-  # NETLIFY is unset and NITRO_PRESET forced so nitro does not switch to its
+  # NETLIFY env vars are unset so nitro does not switch to its
   # Netlify-functions preset, which breaks the SPA shell prerender.
-  command = "bun install && env -u NETLIFY NITRO_PRESET=node-server GITHUB_PAGES=true PAGES_BASE=/ bun run build && cp .output/public/_shell.html .output/public/index.html"
+  command = "bun install && env -u NETLIFY -u NETLIFY_LOCAL -u NETLIFY_DEV GITHUB_PAGES=true PAGES_BASE=/ bun run build && cp .output/public/_shell.html .output/public/index.html"
   publish = ".output/public"
 
 [[redirects]]
