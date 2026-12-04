@@ -6,9 +6,9 @@ import { productsQuery } from "@/lib/products";
 export const Route = createFileRoute("/brands")({
   head: () => ({
     meta: [
-      { title: "All brands A to Z | Belca Perfumes" },
-      { name: "description", content: "Every Arabic and designer perfume brand at Belca Perfumes, from A to Z." },
-      { property: "og:title", content: "All brands A to Z | Belca Perfumes" },
+      { title: "All brands A to Z | Belca Fragrances" },
+      { name: "description", content: "Every Arabic and designer perfume brand at Belca Fragrances, from A to Z." },
+      { property: "og:title", content: "All brands A to Z | Belca Fragrances" },
       { property: "og:description", content: "Every perfume brand we carry, A to Z." },
     ],
   }),

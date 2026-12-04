@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site-config";
 
 type InfoPage = { title: string; intro: string; sections: { h: string; p: string }[] };
 
-// Store policies. Review and adjust these to match how Belca Perfumes actually works.
+// Store policies. Review and adjust these to match how Belca Fragrances actually works.
 const PAGES: Record<string, InfoPage> = {
   help: {
     title: "Help centre",
@@ -64,13 +64,13 @@ const PAGES: Record<string, InfoPage> = {
 export const Route = createFileRoute("/info/$page")({
   head: ({ params }) => {
     const page = PAGES[params.page];
-    const title = `${page?.title ?? "Information"} | Belca Perfumes`;
+    const title = `${page?.title ?? "Information"} | Belca Fragrances`;
     return {
       meta: [
         { title },
-        { name: "description", content: page?.intro ?? "Information from Belca Perfumes." },
+        { name: "description", content: page?.intro ?? "Information from Belca Fragrances." },
         { property: "og:title", content: title },
-        { property: "og:description", content: page?.intro ?? "Information from Belca Perfumes." },
+        { property: "og:description", content: page?.intro ?? "Information from Belca Fragrances." },
       ],
     };
   },

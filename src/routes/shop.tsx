@@ -11,9 +11,9 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (raw: Record<string, unknown>): ShopSearch => validateShopSearch(raw),
   head: () => ({
     meta: [
-      { title: "Shop perfumes | Belca Perfumes" },
+      { title: "Shop perfumes | Belca Fragrances" },
       { name: "description", content: "Browse original Arabic and designer perfumes in the UAE. Filter by brand, gender, size and price." },
-      { property: "og:title", content: "Shop perfumes | Belca Perfumes" },
+      { property: "og:title", content: "Shop perfumes | Belca Fragrances" },
       { property: "og:description", content: "Original Arabic and designer perfumes in the UAE." },
     ],
   }),

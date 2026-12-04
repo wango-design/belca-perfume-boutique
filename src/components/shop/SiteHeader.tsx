@@ -16,7 +16,7 @@ function Logo() {
   return (
     <Link to="/" className="flex flex-col items-center leading-none">
       <span className="font-serif text-3xl font-semibold tracking-[0.18em] text-primary sm:text-4xl">BELCA</span>
-      <span className="mt-1 text-[10px] uppercase tracking-[0.5em] text-muted-foreground">Perfumes</span>
+      <span className="mt-1 text-[10px] uppercase tracking-[0.5em] text-muted-foreground">Fragrances</span>
     </Link>
   );
 }
@@ -121,7 +121,7 @@ export function SiteHeader() {
           <div className="hidden gap-4 md:flex">
             <Link to="/info/$page" params={{ page: "help" }} className="hover:text-gold">{t("help")}</Link>
             <Link to="/info/$page" params={{ page: "contact" }} className="hover:text-gold">{t("contact")}</Link>
-            <a href={whatsappLink("Hello Belca Perfumes")} target="_blank" rel="noreferrer" className="hover:text-gold">{t("whatsapp")}</a>
+            <a href={whatsappLink("Hello Belca Fragrances")} target="_blank" rel="noreferrer" className="hover:text-gold">{t("whatsapp")}</a>
           </div>
           <p className="truncate tracking-wide md:text-center">{t("tagline")}</p>
           <div className="flex items-center justify-end gap-3">

@@ -12,9 +12,9 @@ import { ContactBlock } from "@/components/shop/ContactBlock";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Belca Perfumes — Original Arabic & Designer Perfumes in the UAE" },
+      { title: "Belca Fragrances — Original Arabic & Designer Perfumes in the UAE" },
       { name: "description", content: "Shop 100% original Arabic and designer perfumes in the UAE. Prices in AED, order online or on WhatsApp." },
-      { property: "og:title", content: "Belca Perfumes" },
+      { property: "og:title", content: "Belca Fragrances" },
       { property: "og:description", content: "100% original perfumes in the UAE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

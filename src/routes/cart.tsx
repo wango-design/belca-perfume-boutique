@@ -12,9 +12,9 @@ import { whatsappLink } from "@/lib/site-config";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your cart | Belca Perfumes" },
-      { name: "description", content: "Review your perfumes and send your order to Belca Perfumes on WhatsApp." },
-      { property: "og:title", content: "Your cart | Belca Perfumes" },
+      { title: "Your cart | Belca Fragrances" },
+      { name: "description", content: "Review your perfumes and send your order to Belca Fragrances on WhatsApp." },
+      { property: "og:title", content: "Your cart | Belca Fragrances" },
       { property: "og:description", content: "Review your perfumes and order on WhatsApp." },
     ],
   }),
@@ -37,7 +37,7 @@ function CartPage() {
   const onRequest = lines.length - priced.length;
 
   const message = [
-    "Hello Belca Perfumes, I would like to order:",
+    "Hello Belca Fragrances, I would like to order:",
     ...lines.map((l) => {
       const price = effectivePrice(l.p);
       return `- ${l.qty} x ${l.p.brand} ${l.p.name}${l.p.size_ml ? ` (${l.p.size_ml}ml)` : ""}${price != null ? ` - ${formatAED(price * l.qty)}` : " - price on request"}`;

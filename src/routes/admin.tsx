@@ -11,7 +11,7 @@ import { productsQuery, type Product } from "@/lib/products";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin | Belca Perfumes" },
+      { title: "Admin | Belca Fragrances" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

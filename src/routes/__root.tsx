@@ -86,10 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Belca Perfumes — 100% original perfumes in the UAE" },
+      { title: "Belca Fragrances — 100% original perfumes in the UAE" },
       { name: "description", content: "Shop original Arabic and designer perfumes in the UAE, priced in AED." },
       
-      { property: "og:title", content: "Belca Perfumes" },
+      { property: "og:title", content: "Belca Fragrances" },
       { property: "og:description", content: "Original Arabic and designer perfumes in the UAE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

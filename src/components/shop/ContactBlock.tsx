@@ -15,7 +15,7 @@ export function ContactBlock() {
         <div>
           <h2 className="font-serif text-4xl">{t("getInTouch")}</h2>
           <p className="mt-3 text-sm opacity-80">Questions about a scent or an order? We're happy to help.</p>
-          <a href={whatsappLink("Hello Belca Perfumes")} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 text-sm font-semibold text-foreground">Chat on WhatsApp</a>
+          <a href={whatsappLink("Hello Belca Fragrances")} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 text-sm font-semibold text-foreground">Chat on WhatsApp</a>
         </div>
         <dl className="grid gap-6 sm:grid-cols-2">
           {rows.map(([k, v]) => (

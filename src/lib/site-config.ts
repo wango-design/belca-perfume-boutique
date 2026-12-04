@@ -1,6 +1,6 @@
-// Fill these in with Belca Perfumes' real details. Values in [brackets] are shown as "to be added".
+// Fill these in with Belca Fragrances' real details. Values in [brackets] are shown as "to be added".
 export const SITE = {
-  name: "Belca Perfumes",
+  name: "Belca Fragrances",
   // WhatsApp number in international format, digits only (e.g. 9715XXXXXXXX). Leave empty until set.
   whatsappNumber: "",
   phone: "[Phone number]",

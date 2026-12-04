@@ -23,9 +23,9 @@ export const Route = createFileRoute("/product/$id")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.title ?? "Product"} | Belca Perfumes` },
-      { name: "description", content: loaderData?.description ?? `${loaderData?.title ?? "Perfume"}: 100% original, available in the UAE from Belca Perfumes.` },
-      { property: "og:title", content: `${loaderData?.title ?? "Product"} | Belca Perfumes` },
+      { title: `${loaderData?.title ?? "Product"} | Belca Fragrances` },
+      { name: "description", content: loaderData?.description ?? `${loaderData?.title ?? "Perfume"}: 100% original, available in the UAE from Belca Fragrances.` },
+      { property: "og:title", content: `${loaderData?.title ?? "Product"} | Belca Fragrances` },
       { property: "og:description", content: "100% original perfume, available in the UAE." },
     ],
   }),
@@ -57,7 +57,7 @@ function ProductPage() {
   const img = productImage(p);
   const price = effectivePrice(p);
   const line = sizeLine(p);
-  const msg = `Hello Belca Perfumes, I would like to order:\n${qty} x ${p.brand} ${p.name}${p.size_ml ? ` (${p.size_ml}ml)` : ""}${price != null ? ` - ${formatAED(price)} each` : ""}`;
+  const msg = `Hello Belca Fragrances, I would like to order:\n${qty} x ${p.brand} ${p.name}${p.size_ml ? ` (${p.size_ml}ml)` : ""}${price != null ? ` - ${formatAED(price)} each` : ""}`;
 
   return (
     <>
