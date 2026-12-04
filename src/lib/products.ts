@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DEFAULT_GENDER } from "./product-gender";
+import { PRODUCT_EXTRAS } from "./product-extras";
 
 export type Product = {
   id: number;
@@ -17,6 +18,8 @@ export type Product = {
   is_new_arrival: boolean;
   is_trending: boolean;
   created_at: string;
+  /** Written description (from product-extras), or null. */
+  description?: string | null;
 };
 
 /** True when at least one product matches these shop filters (used to hide empty links). */
@@ -42,12 +45,19 @@ export const productsQuery = queryOptions({
     if (error) throw new Error("Could not load products");
     return (data ?? [])
       .filter((p) => isListed(p))
-      .map((p) => ({
+      .map((p) => {
+        const extra = PRODUCT_EXTRAS[p.id];
+        const usesStartingPrice = p.price_aed == null && extra?.price != null;
+        return {
         ...p,
         gender: p.gender ?? DEFAULT_GENDER[p.id] ?? null,
-        price_aed: p.price_aed == null ? null : Number(p.price_aed),
+        description: extra?.description ?? null,
+        // A starting price is for a specific bottle size, so show that size with it.
+        size_ml: usesStartingPrice && extra?.size ? extra.size : p.size_ml,
+        price_aed: p.price_aed == null ? (extra?.price ?? null) : Number(p.price_aed),
         sale_price_aed: p.sale_price_aed == null ? null : Number(p.sale_price_aed),
-      })) as Product[];
+      };
+      }) as Product[];
   },
   staleTime: 60_000,
 });

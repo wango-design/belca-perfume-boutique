@@ -18,12 +18,12 @@ export const Route = createFileRoute("/product/$id")({
   loader: async ({ context, params }) => {
     const list = await context.queryClient.ensureQueryData(productsQuery);
     const p = list.find((x) => x.id === Number(params.id));
-    return { title: p ? `${p.brand} ${p.name}` : "Product" };
+    return { title: p ? `${p.brand} ${p.name}` : "Product", description: p?.description ?? null };
   },
   head: ({ loaderData }) => ({
     meta: [
       { title: `${loaderData?.title ?? "Product"} | Belca Perfumes` },
-      { name: "description", content: `${loaderData?.title ?? "Perfume"}: 100% original, available in the UAE from Belca Perfumes.` },
+      { name: "description", content: loaderData?.description ?? `${loaderData?.title ?? "Perfume"}: 100% original, available in the UAE from Belca Perfumes.` },
       { property: "og:title", content: `${loaderData?.title ?? "Product"} | Belca Perfumes` },
       { property: "og:description", content: "100% original perfume, available in the UAE." },
     ],
@@ -83,6 +83,7 @@ function ProductPage() {
               <span className="rounded-full border px-3 py-1">{p.brand_type}</span>
               {p.gender && <span className="rounded-full border px-3 py-1">{p.gender}</span>}
             </div>
+            {p.description && <p className="mt-5 leading-relaxed text-muted-foreground">{p.description}</p>}
             <div className="mt-6 border-t gold-rule pt-6"><PriceBlock p={p} large /></div>
             {isOnSale(p) && <p className="mt-1 text-sm text-sale">You save {formatAED(p.price_aed! - p.sale_price_aed!)}</p>}
             {price == null && <p className="mt-2 text-sm text-muted-foreground">Message us on WhatsApp and we'll confirm the price and availability.</p>}
