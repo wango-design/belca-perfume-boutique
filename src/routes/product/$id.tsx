@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, RotateCcw, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { BottlePlaceholder } from "@/components/shop/BottlePlaceholder";
 import { PriceBlock } from "@/components/shop/ProductCard";
@@ -11,7 +12,7 @@ import { WhatsAppIcon } from "@/components/shop/icons";
 import { useCart } from "@/lib/cart";
 import { useT } from "@/lib/i18n";
 import { productImage } from "@/lib/product-images";
-import { effectivePrice, formatAED, isOnSale, percentOff, productsQuery, sizeLine } from "@/lib/products";
+import { effectivePrice, formatAED, isOnSale, percentOff, productsQuery, sizeLine, type Product } from "@/lib/products";
 import { whatsappLink } from "@/lib/site-config";
 
 export const Route = createFileRoute("/product/$id")({
@@ -65,7 +66,7 @@ function ProductPage() {
           <Link to="/" className="hover:text-primary">Home</Link> / <Link to="/shop" className="hover:text-primary">Shop</Link> /{" "}
           <Link to="/shop" search={{ brand: p.brand }} className="hover:text-primary">{p.brand}</Link>
         </nav>
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_320px]">
           <div className="relative aspect-square overflow-hidden rounded-3xl border bg-white">
             {img ? <img src={img} alt={`${p.brand} ${p.name}`} className="h-full w-full object-contain p-6" /> : <BottlePlaceholder brand={p.brand} />}
             {isOnSale(p) && (
@@ -83,7 +84,6 @@ function ProductPage() {
               <span className="rounded-full border px-3 py-1">{p.brand_type}</span>
               {p.gender && <span className="rounded-full border px-3 py-1">{p.gender}</span>}
             </div>
-            {p.description && <p className="mt-5 leading-relaxed text-muted-foreground">{p.description}</p>}
             <div className="mt-6 border-t gold-rule pt-6"><PriceBlock p={p} large /></div>
             {isOnSale(p) && <p className="mt-1 text-sm text-sale">You save {formatAED(p.price_aed! - p.sale_price_aed!)}</p>}
             {price == null && <p className="mt-2 text-sm text-muted-foreground">Message us on WhatsApp and we'll confirm the price and availability.</p>}
@@ -103,16 +103,107 @@ function ProductPage() {
                 <WhatsAppIcon className="h-5 w-5" /> {t("orderWhatsapp")}
               </a>
             </div>
-
-            <ul className="mt-8 space-y-2 border-t pt-6 text-sm text-muted-foreground">
-              <li>100% original, sealed in the box</li>
-              <li>Delivery across the UAE</li>
-              <li>Order online or on WhatsApp</li>
-            </ul>
           </div>
+          <aside className="md:col-span-2 lg:col-span-1">
+            <div className="flex gap-3 rounded-2xl bg-secondary p-4 text-sm">
+              <Truck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">Estimated delivery</p>
+                <p className="text-muted-foreground">Usually 1 to 3 working days across the UAE</p>
+              </div>
+            </div>
+            <div className="mt-3 flex gap-3 rounded-2xl bg-secondary p-4 text-sm">
+              <RotateCcw className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">Returns</p>
+                <p className="text-muted-foreground">Unopened perfumes within 7 days</p>
+              </div>
+            </div>
+            <ProductDetails p={p} />
+          </aside>
         </div>
       </div>
       <ProductRow title={`More from ${p.brand}`} products={related} search={{ brand: p.brand }} />
     </>
+  );
+}
+
+function concentration(name: string): string | null {
+  const n = name.toLowerCase();
+  if (/extrait/.test(n)) return "Extrait de Parfum";
+  if (/parfum intense/.test(n)) return "Parfum Intense";
+  if (/\bedp\b|eau de parfum/.test(n)) return "Eau de Parfum (EDP)";
+  if (/\bedt\b|eau de toilette/.test(n)) return "Eau de Toilette (EDT)";
+  if (/\bparfum\b/.test(n)) return "Parfum";
+  return null;
+}
+
+/** Split "a, b and c" into ["A", "B", "C"]. */
+function noteList(text: string): string[] {
+  return text
+    .split(/,\s*|\s+and\s+/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .map((t) => t.charAt(0).toUpperCase() + t.slice(1));
+}
+
+/** Notes, specifications, description and how to use, as collapsible sections beside the product. */
+function ProductDetails({ p }: { p: Product }) {
+  const groups = (p.notes ?? [])
+    .map((n, i) => [["Top notes", "Middle notes", "Base notes"][i]!, noteList(n)] as const)
+    .filter(([, list]) => list.length > 0);
+  const info = [
+    ["Brand", p.brand],
+    ["For", p.gender],
+    ["Type", p.brand_type === "Arabic" ? "Arabian perfume" : "Designer perfume"],
+    ["Strength", concentration(p.name)],
+    ["Size", p.size_ml ? `${p.size_ml} ml` : null],
+    ["Authenticity", "100% original, sealed in the box"],
+  ].filter(([, v]) => v) as [string, string][];
+  return (
+    <Accordion type="multiple" defaultValue={groups.length ? ["notes"] : ["about"]} className="mt-6">
+      {groups.length > 0 && (
+        <AccordionItem value="notes">
+          <AccordionTrigger className="font-serif text-2xl">Notes</AccordionTrigger>
+          <AccordionContent className="space-y-4">
+            {groups.map(([label, list]) => (
+              <div key={label}>
+                <p className="font-semibold">{label}</p>
+                <ul className="mt-2 list-disc space-y-1 ps-5 text-muted-foreground">
+                  {list.map((n) => <li key={n}>{n}</li>)}
+                </ul>
+              </div>
+            ))}
+          </AccordionContent>
+        </AccordionItem>
+      )}
+      <AccordionItem value="specs">
+        <AccordionTrigger className="font-serif text-2xl">Specifications</AccordionTrigger>
+        <AccordionContent>
+          <table className="w-full text-sm">
+            <tbody>
+              {info.map(([k, v]) => (
+                <tr key={k} className="border-b last:border-0">
+                  <th scope="row" className="w-28 py-2 text-start font-medium text-muted-foreground">{k}</th>
+                  <td className="py-2">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </AccordionContent>
+      </AccordionItem>
+      {p.description && (
+        <AccordionItem value="about">
+          <AccordionTrigger className="font-serif text-2xl">Description</AccordionTrigger>
+          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{p.description}</AccordionContent>
+        </AccordionItem>
+      )}
+      <AccordionItem value="use">
+        <AccordionTrigger className="font-serif text-2xl">How to use</AccordionTrigger>
+        <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+          Spray from about 15 cm onto pulse points such as the neck, wrists and behind the ears. Let it dry rather than rubbing it in. For longer wear, apply after a shower on moisturised skin, and keep the bottle away from heat and sunlight.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

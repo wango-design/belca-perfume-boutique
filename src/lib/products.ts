@@ -21,6 +21,8 @@ export type Product = {
   created_at: string;
   /** Written description (from product-extras), or null. */
   description?: string | null;
+  /** Top, heart and base notes, where known. */
+  notes?: [string, string, string] | null;
 };
 
 /** True when at least one product matches these shop filters (used to hide empty links). */
@@ -53,6 +55,7 @@ export const productsQuery = queryOptions({
         ...p,
         gender: p.gender ?? DEFAULT_GENDER[p.id] ?? null,
         description: extra?.description ?? null,
+        notes: extra?.notes ?? null,
         // A starting price is for a specific bottle size, so show that size with it.
         size_ml: usesStartingPrice && extra?.size ? extra.size : p.size_ml,
         price_aed: p.price_aed == null ? (extra?.price ?? null) : Number(p.price_aed),
