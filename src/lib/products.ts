@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { DEFAULT_GENDER } from "./product-gender";
 import { PRODUCT_EXTRAS } from "./product-extras";
+import { ADDED_PRODUCTS } from "./product-additions";
 
 export type Product = {
   id: number;
@@ -43,7 +44,7 @@ export const productsQuery = queryOptions({
   queryFn: async (): Promise<Product[]> => {
     const { data, error } = await supabase.from("products").select("*").order("id").range(0, 4999);
     if (error) throw new Error("Could not load products");
-    return (data ?? [])
+    const fromDb = (data ?? [])
       .filter((p) => isListed(p))
       .map((p) => {
         const extra = PRODUCT_EXTRAS[p.id];
@@ -58,6 +59,8 @@ export const productsQuery = queryOptions({
         sale_price_aed: p.sale_price_aed == null ? null : Number(p.sale_price_aed),
       };
       }) as Product[];
+    const ids = new Set(fromDb.map((p) => p.id));
+    return [...fromDb, ...ADDED_PRODUCTS.filter((p) => !ids.has(p.id))];
   },
   staleTime: 60_000,
 });
