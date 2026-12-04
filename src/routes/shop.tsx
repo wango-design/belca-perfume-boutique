@@ -12,9 +12,9 @@ export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
       { title: "Shop perfumes | Belca Perfumes" },
-      { name: "description", content: "Browse original Arabic and designer perfumes and gift sets in the UAE. Filter by brand, gender, size and price." },
+      { name: "description", content: "Browse original Arabic and designer perfumes in the UAE. Filter by brand, gender, size and price." },
       { property: "og:title", content: "Shop perfumes | Belca Perfumes" },
-      { property: "og:description", content: "Original Arabic and designer perfumes and gift sets in the UAE." },
+      { property: "og:description", content: "Original Arabic and designer perfumes in the UAE." },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
@@ -39,7 +39,6 @@ function titleFor(s: ShopSearch) {
   if (s.flag === "best") return "Best sellers";
   if (s.flag === "new") return "New arrivals";
   if (s.flag === "trending") return "Trending now";
-  if (s.category === "Gift Set") return "Gift sets";
   if (s.type === "Arabic") return "Arabian perfumes";
   if (s.type === "Designer") return "Designer perfumes";
   if (s.gender) return `${s.gender}'s perfumes`.replace("Unisex's", "Unisex");
@@ -82,14 +81,6 @@ function Filters({ all, search, set }: { all: Product[]; search: ShopSearch; set
           <option value="Men">Men</option>
           <option value="Women">Women</option>
           <option value="Unisex">Unisex</option>
-        </select>
-      </div>
-      <div>
-        <label htmlFor="f-cat" className={labelCls}>Product</label>
-        <select id="f-cat" className={selectCls} value={search.category ?? ""} onChange={(e) => set({ category: e.target.value || undefined })}>
-          <option value="">Perfumes and gift sets</option>
-          <option value="Perfume">Perfumes</option>
-          <option value="Gift Set">Gift sets</option>
         </select>
       </div>
       <div>

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Belca Perfumes — Original Arabic & Designer Perfumes in the UAE" },
-      { name: "description", content: "Shop 100% original Arabic and designer perfumes and gift sets in the UAE. Prices in AED, order online or on WhatsApp." },
+      { name: "description", content: "Shop 100% original Arabic and designer perfumes in the UAE. Prices in AED, order online or on WhatsApp." },
       { property: "og:title", content: "Belca Perfumes" },
       { property: "og:description", content: "100% original perfumes in the UAE." },
       { property: "og:type", content: "website" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 const SLIDES = [
   { eyebrow: "Collection", title: "Arabian perfumes", text: "Oud, amber and musk from the region's most loved houses.", search: { type: "Arabic" }, tone: "from-primary to-foreground", fg: "text-primary-foreground" },
   { eyebrow: "Collection", title: "Designer perfumes", text: "Signature scents from the world's iconic fashion houses.", search: { type: "Designer" }, tone: "from-plum-soft to-background", fg: "text-foreground" },
-  { eyebrow: "Gifting", title: "Gift sets", text: "Beautifully boxed sets for every occasion.", search: { category: "Gift Set" }, tone: "from-foreground to-primary", fg: "text-primary-foreground" },
+  { eyebrow: "Featured", title: "Kayali", text: "Sweet, cosy gourmand scents from the cult fragrance house.", search: { brand: "Kayali" }, tone: "from-foreground to-primary", fg: "text-primary-foreground" },
 ] as const;
 
 function DecorBottles() {
@@ -97,7 +97,6 @@ function CategoryTiles() {
     { label: t("unisex"), search: { gender: "Unisex" }, glyph: "U" },
     { label: t("arabic"), search: { type: "Arabic" }, glyph: "ع" },
     { label: t("designer"), search: { type: "Designer" }, glyph: "D" },
-    { label: t("giftSets"), search: { category: "Gift Set" }, glyph: "❖" },
   ];
   return (
     <section className="mx-auto max-w-7xl px-4 py-8">
@@ -127,7 +126,6 @@ function Home() {
     trending: pick(data, (p) => p.is_trending, (p) => p.category === "Perfume"),
     best: pick(data, (p) => p.is_best_seller, (p) => p.brand_type === "Designer"),
     arabic: data.filter((p) => p.brand_type === "Arabic").slice(0, 12),
-    gifts: data.filter((p) => p.category === "Gift Set").slice(0, 12),
     brands: topBrands(data, 12),
   }), [data]);
   const newest = useMemo(() => {
@@ -157,7 +155,6 @@ function Home() {
       <ProductRow title={t("bestSellers")} products={sections.best} search={{ flag: "best" }} />
       <ProductRow title={t("newArrivals")} products={newest} search={{ sort: "newest" }} />
       <ProductRow title={t("arabianFav")} products={sections.arabic} search={{ type: "Arabic" }} />
-      <ProductRow title={t("giftSets")} products={sections.gifts} search={{ category: "Gift Set" }} />
 
       <section className="mx-auto max-w-7xl px-4 py-10">
         <SectionHeading title={t("shopByBrand")} action={<Link to="/brands" className="text-sm font-medium text-primary hover:underline">{t("allBrands")} A–Z →</Link>} />

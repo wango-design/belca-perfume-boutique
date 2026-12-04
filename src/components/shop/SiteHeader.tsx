@@ -68,7 +68,6 @@ function Chips({ onDone }: { onDone?: () => void }) {
       {CHIPS.map((c) => (
         <Link key={c} to="/shop" search={{ q: c }} onClick={onDone} className="shrink-0 rounded-full border px-3 py-1 text-xs hover:border-primary hover:text-primary">{c}</Link>
       ))}
-      <Link to="/shop" search={{ category: "Gift Set" }} onClick={onDone} className="shrink-0 rounded-full border px-3 py-1 text-xs hover:border-primary hover:text-primary">Gift sets</Link>
     </div>
   );
 }
@@ -100,7 +99,7 @@ function useNavItems() {
     { label: t("women"), search: { gender: "Women" } },
     { label: t("unisex"), search: { gender: "Unisex" } },
     { label: t("bestSellers"), search: { flag: "best" } },
-    { label: t("giftSets"), search: { category: "Gift Set" } },
+    { label: t("arabic"), search: { type: "Arabic" } },
     { label: t("onSale"), search: { flag: "sale" } },
   ];
 }

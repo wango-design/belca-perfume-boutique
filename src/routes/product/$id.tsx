@@ -80,7 +80,6 @@ function ProductPage() {
             <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">{p.name}</h1>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
               {line && <span className="rounded-full bg-plum-soft px-3 py-1 font-medium text-primary">{line}</span>}
-              <span className="rounded-full border px-3 py-1">{p.category === "Gift Set" ? "Gift set" : "Perfume"}</span>
               <span className="rounded-full border px-3 py-1">{p.brand_type}</span>
               {p.gender && <span className="rounded-full border px-3 py-1">{p.gender}</span>}
             </div>

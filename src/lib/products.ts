@@ -18,16 +18,29 @@ export type Product = {
   created_at: string;
 };
 
+/**
+ * Catalogue rules: the shop sells single perfumes only, one listing per scent.
+ * Gift sets are hidden, as are duplicate rows of a scent already listed
+ * (225 = 3 Club de Nuit Iconic, 224 = 40 Club de Nuit Intense Man, 65 = 36 Crystal Noir,
+ * 201 = 5 212 Men NYC) and the non-specific "Assorted" rows (229 Kayali, 262 Jaguar).
+ */
+const HIDDEN_IDS = new Set([65, 201, 224, 225, 229, 262]);
+export function isListed(p: { id: number; category: string }): boolean {
+  return p.category !== "Gift Set" && !HIDDEN_IDS.has(p.id);
+}
+
 export const productsQuery = queryOptions({
   queryKey: ["products"],
   queryFn: async (): Promise<Product[]> => {
     const { data, error } = await supabase.from("products").select("*").order("id").range(0, 4999);
     if (error) throw new Error("Could not load products");
-    return (data ?? []).map((p) => ({
-      ...p,
-      price_aed: p.price_aed == null ? null : Number(p.price_aed),
-      sale_price_aed: p.sale_price_aed == null ? null : Number(p.sale_price_aed),
-    })) as Product[];
+    return (data ?? [])
+      .filter((p) => isListed(p))
+      .map((p) => ({
+        ...p,
+        price_aed: p.price_aed == null ? null : Number(p.price_aed),
+        sale_price_aed: p.sale_price_aed == null ? null : Number(p.sale_price_aed),
+      })) as Product[];
   },
   staleTime: 60_000,
 });

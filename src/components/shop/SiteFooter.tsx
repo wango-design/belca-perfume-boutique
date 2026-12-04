@@ -20,7 +20,6 @@ export function SiteFooter() {
             <li><Link to="/shop" search={{ gender: "Unisex" }} className="hover:text-primary">Unisex</Link></li>
             <li><Link to="/shop" search={{ type: "Arabic" }} className="hover:text-primary">Arabic perfumes</Link></li>
             <li><Link to="/shop" search={{ type: "Designer" }} className="hover:text-primary">Designer perfumes</Link></li>
-            <li><Link to="/shop" search={{ category: "Gift Set" }} className="hover:text-primary">Gift sets</Link></li>
           </ul>
         </div>
         <div>
