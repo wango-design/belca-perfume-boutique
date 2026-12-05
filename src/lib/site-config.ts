@@ -2,10 +2,10 @@
 export const SITE = {
   name: "Belca Fragrances",
   // WhatsApp number in international format, digits only (e.g. 9715XXXXXXXX). Leave empty until set.
-  whatsappNumber: "",
-  phone: "[Phone number]",
-  whatsappDisplay: "[WhatsApp number]",
-  email: "[Email address]",
+  whatsappNumber: "971588260193",
+  phone: "+971 58 826 0193",
+  whatsappDisplay: "+971 58 826 0193",
+  email: "info@belcafragrances.com",
   address: "[Shop address, Emirate, UAE]",
   instagram: "#",
   tiktok: "#",

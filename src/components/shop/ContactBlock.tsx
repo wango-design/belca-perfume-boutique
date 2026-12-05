@@ -21,7 +21,12 @@ export function ContactBlock() {
           {rows.map(([k, v]) => (
             <div key={k} className="border-t border-gold/50 pt-3">
               <dt className="text-xs uppercase tracking-[0.3em] text-gold">{k}</dt>
-              <dd className={`mt-1 text-lg ${v!.startsWith("[") ? "italic opacity-60" : ""}`}>{v}</dd>
+              <dd className={`mt-1 text-lg ${v!.startsWith("[") ? "italic opacity-60" : ""}`}>
+                {k === "Phone" && !v!.startsWith("[") ? <a href={`tel:${v!.replace(/\s/g, "")}`} className="hover:underline">{v}</a>
+                  : k === "Email" && !v!.startsWith("[") ? <a href={`mailto:${v}`} className="hover:underline">{v}</a>
+                  : k === "WhatsApp" && SITE.whatsappNumber ? <a href={whatsappLink("Hello Belca Fragrances")} target="_blank" rel="noreferrer" className="hover:underline">{v}</a>
+                  : v}
+              </dd>
             </div>
           ))}
         </dl>
