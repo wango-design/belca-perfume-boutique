@@ -23,11 +23,11 @@ const PAGES: Record<string, InfoPage> = {
   },
   delivery: {
     title: "Delivery & Returns",
-    intro: "How we deliver your order, how you pay, and what happens if something is wrong with it.",
+    intro: "How we deliver your order, how you pay online, and what happens if something is wrong with it.",
     updated: "5 December 2026",
     sections: [
       { h: "Delivery", p: `${SITE.name} delivers to addresses across the United Arab Emirates. Orders usually arrive within 1 to 3 working days, and same-day delivery may be possible in some areas. Any delivery charge for your area is confirmed with you on WhatsApp before we send your order, and we keep you updated there until it arrives. Please make sure the WhatsApp number you order from is correct.` },
-      { h: "Payment", p: "We agree how you will pay when we confirm your order on WhatsApp. We never ask for your card number in a chat message." },
+      { h: "Payment", p: "You pay online by card. When we confirm your order, we send you a secure payment link, and your order is sent out once payment is received. Your card details are handled by the payment provider: we never see or store them, and we will never ask for your card number in a chat message." },
       { h: "Our returns policy", p: `${SITE.name} sells only authentic fragrances and follows UAE consumer protection law. Because perfume is a personal product, we do not accept returns or exchanges when the correct, undamaged item was delivered and you have changed your mind, do not like the scent, or ordered the wrong one.` },
       { h: "When you can return an item", p: "You can ask for a return, replacement or refund wherever UAE law gives you that right, including when:", items: [
         "the perfume is faulty or arrives damaged",
@@ -65,7 +65,7 @@ const PAGES: Record<string, InfoPage> = {
     updated: "5 December 2026",
     sections: [
       { h: "Orders", p: "Your order is accepted once we confirm it with you on WhatsApp. We may decline or cancel an order if a perfume is out of stock or a price was shown by mistake, and we refund in full anything you have already paid." },
-      { h: "Prices and payment", p: "All prices are in UAE dirhams (AED). Some perfumes show “Price on request”; we give you the current price before you order. The payment method is agreed when we confirm your order." },
+      { h: "Prices and payment", p: "All prices are in UAE dirhams (AED). Some perfumes show “Price on request”; we give you the current price before you order. Payment is made online by card through the secure payment link we send when we confirm your order." },
       { h: "Products", p: "Product photos are for illustration, and packaging can change slightly from what is shown." },
       { h: "Delivery and returns", p: "Delivery and returns are covered on our Delivery & Returns page." },
       { h: "Liability and law", p: "We are responsible for the products we sell as set out in the laws of the United Arab Emirates, which govern these terms." },
