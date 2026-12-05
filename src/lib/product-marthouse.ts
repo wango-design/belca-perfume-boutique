@@ -44,7 +44,8 @@ export async function loadMartHouse(): Promise<Product[]> {
         brand_type: t === 1 ? "Arabic" : "Designer",
         price_aed: price,
         sale_price_aed: null,
-        image_url: null,
+        // Product photo from the Mart House catalogue, resized to 480px.
+        image_url: `${import.meta.env.BASE_URL}products/mh/${id}.webp`,
         gender,
         is_best_seller: false,
         is_new_arrival: false,
