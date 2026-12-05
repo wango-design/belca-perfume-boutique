@@ -4,6 +4,7 @@ import { DEFAULT_GENDER } from "./product-gender";
 import { PRODUCT_EXTRAS } from "./product-extras";
 import { ADDED_PRODUCTS } from "./product-additions";
 import { loadMartHouse } from "./product-marthouse";
+import { MART_HOUSE_PRICES } from "./product-marthouse-prices";
 
 export type Product = {
   id: number;
@@ -69,7 +70,12 @@ export const productsQuery = queryOptions({
     const ids = new Set(fromDb.map((p) => p.id));
     const added = ADDED_PRODUCTS.filter((p) => !ids.has(p.id));
     for (const p of added) ids.add(p.id);
-    return [...fromDb, ...added, ...martHouse.filter((p) => !ids.has(p.id))];
+    // Perfumes Mart House also sells take Mart House's price (and the bottle size that price is for).
+    const priced = [...fromDb, ...added].map((p) => {
+      const mh = MART_HOUSE_PRICES[p.id];
+      return mh ? { ...p, price_aed: mh[0], sale_price_aed: null, size_ml: mh[1] ?? p.size_ml } : p;
+    });
+    return [...priced, ...martHouse.filter((p) => !ids.has(p.id))];
   },
   staleTime: 60_000,
 });

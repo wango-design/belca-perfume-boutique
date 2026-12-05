@@ -1,13 +1,13 @@
 import type { Product } from "./products";
 
 /**
- * Women's and unisex perfumes from the Mart House catalogue (marthouse.co, downloaded 5 Dec 2026),
+ * Perfumes from the full Mart House catalogue (marthouse.co, downloaded 5 Dec 2026),
  * excluding gift sets, body mists, miniatures and scents already in the shop.
  * Stored compactly in public/data/marthouse.json and loaded with the catalogue:
- * [id, brand, name, size_ml, price_aed | null, gender (0 Women, 1 Unisex), type (0 Designer, 1 Arabic), notes | 0]
+ * [id, brand, name, size_ml, price_aed | null, gender (0 Women, 1 Unisex, 2 Men), type (0 Designer, 1 Arabic), notes | 0]
  * A null price shows as "Price on request" (Mart House lists these as on request).
  */
-type Row = [number, string, string, number | null, number | null, 0 | 1, 0 | 1, [string, string, string] | 0];
+type Row = [number, string, string, number | null, number | null, 0 | 1 | 2, 0 | 1, [string, string, string] | 0];
 
 const KIND: Record<string, string> = { EDP: "eau de parfum", EDT: "eau de toilette", EDC: "cologne" };
 
@@ -15,7 +15,7 @@ function describe(brand: string, name: string, gender: string, notes: [string, s
   const m = name.match(/\s(EDP|EDT|EDC)$/);
   const base = m ? name.slice(0, -m[0].length) : name;
   const kind = (m && KIND[m[1]!]) || "fragrance";
-  const who = gender === "Unisex" ? "unisex" : "women's";
+  const who = gender === "Unisex" ? "unisex" : gender === "Men" ? "men's" : "women's";
   if (!notes) return `${base} is a ${who} ${kind} from ${brand}.`;
   const parts = [
     notes[0] && `opens with ${notes[0]}`,
@@ -32,7 +32,7 @@ export async function loadMartHouse(): Promise<Product[]> {
     if (!res.ok) return [];
     const rows = (await res.json()) as Row[];
     return rows.map(([id, brand, name, size, price, g, t, notes]) => {
-      const gender = g === 1 ? "Unisex" : "Women";
+      const gender = g === 2 ? "Men" : g === 1 ? "Unisex" : "Women";
       const n = notes || null;
       return {
         id,
