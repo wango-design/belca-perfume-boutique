@@ -76,7 +76,7 @@ function Chips({ onDone }: { onDone?: () => void }) {
 function BrandColumns({ onPick }: { onPick?: () => void }) {
   const { t } = useT();
   const { data = [] } = useQuery(productsQuery);
-  const groups = useMemo(() => brandsByType(data), [data]);
+  const groups = useMemo(() => brandsByType(data, 30), [data]);
   return (
     <div className="grid gap-8 md:grid-cols-2">
       {(["Designer", "Arabic"] as const).map((type) => (

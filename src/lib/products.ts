@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { DEFAULT_GENDER } from "./product-gender";
 import { PRODUCT_EXTRAS } from "./product-extras";
 import { ADDED_PRODUCTS } from "./product-additions";
+import { loadMartHouse } from "./product-marthouse";
 
 export type Product = {
   id: number;
@@ -44,7 +45,10 @@ export function isListed(p: { id: number; category: string }): boolean {
 export const productsQuery = queryOptions({
   queryKey: ["products"],
   queryFn: async (): Promise<Product[]> => {
-    const { data, error } = await supabase.from("products").select("*").order("id").range(0, 4999);
+    const [{ data, error }, martHouse] = await Promise.all([
+      supabase.from("products").select("*").order("id").range(0, 4999),
+      loadMartHouse(),
+    ]);
     if (error) throw new Error("Could not load products");
     const fromDb = (data ?? [])
       .filter((p) => isListed(p))
@@ -63,7 +67,9 @@ export const productsQuery = queryOptions({
       };
       }) as Product[];
     const ids = new Set(fromDb.map((p) => p.id));
-    return [...fromDb, ...ADDED_PRODUCTS.filter((p) => !ids.has(p.id))];
+    const added = ADDED_PRODUCTS.filter((p) => !ids.has(p.id));
+    for (const p of added) ids.add(p.id);
+    return [...fromDb, ...added, ...martHouse.filter((p) => !ids.has(p.id))];
   },
   staleTime: 60_000,
 });
@@ -148,15 +154,19 @@ export function topBrands(list: Product[], n: number) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([b]) => b);
 }
 
-export function brandsByType(list: Product[]) {
-  const out: Record<string, string[]> = { Designer: [], Arabic: [] };
-  const seen = new Set<string>();
+/** Brands grouped by type. With `limit`, keeps only the brands with the most products in each group. */
+export function brandsByType(list: Product[], limit?: number) {
+  const counts: Record<string, Map<string, number>> = { Designer: new Map(), Arabic: new Map() };
   for (const p of list) {
-    if (seen.has(p.brand)) continue;
-    seen.add(p.brand);
-    (out[p.brand_type] ??= []).push(p.brand);
+    const m = (counts[p.brand_type] ??= new Map());
+    m.set(p.brand, (m.get(p.brand) ?? 0) + 1);
   }
-  for (const k of Object.keys(out)) out[k]!.sort((a, b) => a.localeCompare(b));
+  const out: Record<string, string[]> = {};
+  for (const [k, m] of Object.entries(counts)) {
+    let brands = [...m.entries()];
+    if (limit) brands = brands.sort((a, b) => b[1] - a[1]).slice(0, limit);
+    out[k] = brands.map(([b]) => b).sort((a, b) => a.localeCompare(b));
+  }
   return out;
 }
 

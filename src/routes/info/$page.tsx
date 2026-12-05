@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ContactBlock } from "@/components/shop/ContactBlock";
 import { SITE } from "@/lib/site-config";
 
-type InfoPage = { title: string; intro: string; sections: { h: string; p: string }[] };
+type InfoPage = { title: string; intro: string; updated?: string; sections: { h: string; p: string; items?: string[] }[] };
 
 // Store policies. Review and adjust these to match how Belca Fragrances actually works.
 const PAGES: Record<string, InfoPage> = {
@@ -21,41 +21,64 @@ const PAGES: Record<string, InfoPage> = {
     intro: "Questions about a scent, a gift or an order? We're happy to help.",
     sections: [],
   },
-  shipping: {
-    title: "Shipping",
-    intro: "We deliver across the United Arab Emirates.",
+  delivery: {
+    title: "Delivery & Returns",
+    intro: "How we deliver your order, how you pay, and what happens if something is wrong with it.",
+    updated: "5 December 2026",
     sections: [
-      { h: "Delivery times", p: "Orders are usually delivered within 1 to 3 working days across the UAE. Same-day delivery may be available in some areas." },
-      { h: "Delivery charges", p: "We confirm the delivery charge for your area on WhatsApp before your order is dispatched." },
-      { h: "Tracking your order", p: "Message us on WhatsApp with your name and we will update you on your delivery." },
+      { h: "Delivery", p: `${SITE.name} delivers to addresses across the United Arab Emirates. Orders usually arrive within 1 to 3 working days, and same-day delivery may be possible in some areas. Any delivery charge for your area is confirmed with you on WhatsApp before we send your order, and we keep you updated there until it arrives. Please make sure the WhatsApp number you order from is correct.` },
+      { h: "Payment", p: "We agree how you will pay when we confirm your order on WhatsApp. We never ask for your card number in a chat message." },
+      { h: "Our returns policy", p: `${SITE.name} sells only authentic fragrances and follows UAE consumer protection law. Because perfume is a personal product, we do not accept returns or exchanges when the correct, undamaged item was delivered and you have changed your mind, do not like the scent, or ordered the wrong one.` },
+      { h: "When you can return an item", p: "You can ask for a return, replacement or refund wherever UAE law gives you that right, including when:", items: [
+        "the perfume is faulty or arrives damaged",
+        "we delivered the wrong item",
+        "the item is not as described on our website or as agreed with you",
+        "the item is counterfeit or does not meet UAE requirements",
+        "a delay in delivery means the item can no longer be used for the purpose you bought it for",
+        "any other case where UAE law requires a return",
+      ] },
+      { h: "Opened perfumes", p: "An opened or used perfume cannot be returned just because you do not like how it smells. Opening or trying a perfume to find out whether it is faulty does not take away your legal rights." },
+      { h: "How to ask for a return", p: "Message us on WhatsApp with your name, what you ordered, what is wrong, and photos if you can. Please contact us as soon as you notice the problem and keep the original box and packaging if possible." },
+      { h: "Return delivery and refunds", p: "If the problem is our responsibility, we pay for the return delivery. Refunds, replacements and any time limits follow UAE consumer protection law, and when a refund is due we pay it without unreasonable delay." },
+      { h: "Your legal rights", p: "Nothing in this policy limits the rights you have as a consumer under UAE law, including Federal Law No. 15 of 2020 on Consumer Protection, Cabinet Resolution No. 66 of 2023 and Federal Decree-Law No. 14 of 2023 on Modern Trade." },
     ],
   },
   privacy: {
-    title: "Privacy",
-    intro: `How ${SITE.name} handles your information.`,
+    title: "Privacy Policy",
+    intro: `${SITE.name} respects your privacy. This page explains what information we collect and how we use it.`,
+    updated: "5 December 2026",
     sections: [
-      { h: "What we collect", p: "Only what you send us to complete your order: your name, phone number and delivery address, and your email if you join our newsletter." },
-      { h: "How we use it", p: "To process and deliver your order and, if you subscribe, to tell you about new arrivals and offers. We never sell your information." },
-      { h: "Your cart", p: "Your cart and language choice are saved in your own browser so they are there when you come back." },
-      { h: "Your choices", p: "Ask us at any time to see, change or delete the information we hold about you." },
+      { h: "What we collect", p: "We only collect what you give us:", items: [
+        "your name, WhatsApp number and delivery address when you place an order",
+        "your email address if you sign up for our newsletter",
+        "the details of your orders and whether they have been paid",
+      ] },
+      { h: "Why we use it", p: "To confirm, deliver and support your orders, mostly by WhatsApp, and to send you news and offers only if you have asked to receive them." },
+      { h: "Who we share it with", p: "We share only what is needed to deliver your order and take payment, with our delivery partner and any payment provider we use. We never sell your information." },
+      { h: "Information kept on your device", p: "Your cart and language choice are saved in your own browser so they are still there when you come back." },
+      { h: "Your choices", p: "You can ask us at any time to show, correct or delete the information we hold about you, or to stop sending you offers. Just message us." },
     ],
   },
   terms: {
-    title: "Terms",
-    intro: `The terms for shopping with ${SITE.name}.`,
+    title: "Terms & Conditions",
+    intro: `These terms apply when you order from ${SITE.name}, based in the United Arab Emirates. By placing an order, you agree to them.`,
+    updated: "5 December 2026",
     sections: [
-      { h: "Prices", p: "Prices are in UAE dirhams (AED). Prices and availability are confirmed when we reply to your order." },
-      { h: "Orders", p: "An order is confirmed once we have agreed the price, availability and delivery with you." },
-      { h: "Products", p: "Product photos are for illustration. Packaging can vary slightly from the photos." },
-      { h: "No returns", p: "All sales are final. We do not accept returns or exchanges, so please check your order carefully before confirming it." },
-      { h: "Damaged or wrong items", p: "If your order arrives damaged or is not what you ordered, contact us within 48 hours with a photo and we will sort it out." },
+      { h: "Orders", p: "Your order is accepted once we confirm it with you on WhatsApp. We may decline or cancel an order if a perfume is out of stock or a price was shown by mistake, and we refund in full anything you have already paid." },
+      { h: "Prices and payment", p: "All prices are in UAE dirhams (AED). Some perfumes show “Price on request”; we give you the current price before you order. The payment method is agreed when we confirm your order." },
+      { h: "Products", p: "Product photos are for illustration, and packaging can change slightly from what is shown." },
+      { h: "Delivery and returns", p: "Delivery and returns are covered on our Delivery & Returns page." },
+      { h: "Liability and law", p: "We are responsible for the products we sell as set out in the laws of the United Arab Emirates, which govern these terms." },
     ],
   },
 };
 
+/** Old addresses that still work. */
+const ALIASES: Record<string, string> = { shipping: "delivery", returns: "delivery" };
+
 export const Route = createFileRoute("/info/$page")({
   head: ({ params }) => {
-    const page = PAGES[params.page];
+    const page = PAGES[ALIASES[params.page] ?? params.page];
     const title = `${page?.title ?? "Information"} | Belca Fragrances`;
     return {
       meta: [
@@ -70,7 +93,8 @@ export const Route = createFileRoute("/info/$page")({
 });
 
 function Info() {
-  const { page } = Route.useParams();
+  const { page: raw } = Route.useParams();
+  const page = ALIASES[raw] ?? raw;
   const info = PAGES[page];
   if (!info) {
     return (
@@ -86,12 +110,18 @@ function Info() {
         <nav className="mb-4 text-xs text-muted-foreground"><Link to="/" className="hover:text-primary">Home</Link> / {info.title}</nav>
         <h1 className="font-serif text-4xl sm:text-5xl">{info.title}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{info.intro}</p>
+        {info.updated && <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">Last updated {info.updated}</p>}
         {info.sections.length > 0 && (
           <div className="mt-10 space-y-8">
             {info.sections.map((s) => (
               <section key={s.h} className="border-t gold-rule pt-5">
                 <h2 className="font-serif text-2xl">{s.h}</h2>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p>
+                {s.items && (
+                  <ul className="mt-2 list-disc space-y-1 ps-5 leading-relaxed text-muted-foreground">
+                    {s.items.map((i) => <li key={i}>{i}</li>)}
+                  </ul>
+                )}
               </section>
             ))}
           </div>

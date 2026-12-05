@@ -119,7 +119,7 @@ function CategoryTiles() {
 const FAQS = [
   { q: "Are your perfumes original?", a: "Yes. Every perfume we sell is 100% original, sourced from authorised distributors in the UAE." },
   { q: "How long is delivery in the UAE?", a: "Orders are usually delivered within 1–3 working days across the UAE. Same-day delivery may be available in some areas." },
-  { q: "Can I return a perfume?", a: "No. All sales are final and we do not accept returns or exchanges. If your order arrives damaged or is not what you ordered, message us within 48 hours with a photo." },
+  { q: "Can I return a perfume?", a: "We don’t take returns or exchanges if you change your mind. If a perfume is faulty, damaged, wrong or not as described, message us on WhatsApp and we will put it right. See our Delivery & Returns page." },
   { q: "How do I order on WhatsApp?", a: "Tap “Order on WhatsApp” on any product, or check out from your cart with WhatsApp. Your order list is sent to us and we confirm availability, price and delivery." },
 ];
 
