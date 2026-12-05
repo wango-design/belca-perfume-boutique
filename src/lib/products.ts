@@ -4,6 +4,7 @@ import { DEFAULT_GENDER } from "./product-gender";
 import { PRODUCT_EXTRAS } from "./product-extras";
 import { ADDED_PRODUCTS } from "./product-additions";
 import { loadMartHouse } from "./product-marthouse";
+import { productImage } from "./product-images";
 import { MART_HOUSE_PRICES } from "./product-marthouse-prices";
 
 export type Product = {
@@ -43,9 +44,7 @@ export function isListed(p: { id: number; category: string }): boolean {
   return p.category !== "Gift Set" && !HIDDEN_IDS.has(p.id);
 }
 
-export const productsQuery = queryOptions({
-  queryKey: ["products"],
-  queryFn: async (): Promise<Product[]> => {
+async function loadAllProducts(): Promise<Product[]> {
     const [{ data, error }, martHouse] = await Promise.all([
       supabase.from("products").select("*").order("id").range(0, 4999),
       loadMartHouse(),
@@ -76,7 +75,19 @@ export const productsQuery = queryOptions({
       return mh ? { ...p, price_aed: mh[0], sale_price_aed: null, size_ml: mh[1] ?? p.size_ml } : p;
     });
     return [...priced, ...martHouse.filter((p) => !ids.has(p.id))];
-  },
+}
+
+/** Everything in the catalogue, including perfumes without a photo (used by /admin). */
+export const allProductsQuery = queryOptions({
+  queryKey: ["products", "all"],
+  queryFn: loadAllProducts,
+  staleTime: 60_000,
+});
+
+/** What the shop shows: only perfumes that have a photo. */
+export const productsQuery = queryOptions({
+  queryKey: ["products", "shop"],
+  queryFn: async (): Promise<Product[]> => (await loadAllProducts()).filter((p) => productImage(p) != null),
   staleTime: 60_000,
 });
 

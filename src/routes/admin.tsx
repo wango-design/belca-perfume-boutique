@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { BottlePlaceholder } from "@/components/shop/BottlePlaceholder";
 import { updateProduct, uploadProductImage, verifyAdmin } from "@/lib/admin.functions";
 import { productImage } from "@/lib/product-images";
-import { productsQuery, type Product } from "@/lib/products";
+import { allProductsQuery, type Product } from "@/lib/products";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -69,7 +69,7 @@ function Login({ onOk }: { onOk: (pw: string) => void }) {
 }
 
 function Editor({ password, onLogout }: { password: string; onLogout: () => void }) {
-  const { data = [], isLoading } = useQuery(productsQuery);
+  const { data = [], isLoading } = useQuery(allProductsQuery);
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<"all" | "noprice" | "noimage" | "nogender">("all");
   const [shown, setShown] = useState(PAGE);
@@ -159,7 +159,7 @@ function Row({ p, password }: { p: Product; password: string }) {
           },
         },
       });
-      await qc.invalidateQueries({ queryKey: productsQuery.queryKey });
+      await qc.invalidateQueries({ queryKey: ["products"] });
       toast.success(`Saved ${p.name}`);
     } catch {
       toast.error("Could not save. Check your password and try again.");
@@ -176,7 +176,7 @@ function Row({ p, password }: { p: Product; password: string }) {
       let bin = "";
       for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
       await uploadProductImage({ data: { password, id: p.id, fileName: file.name, contentType: file.type || "image/jpeg", base64: btoa(bin) } });
-      await qc.invalidateQueries({ queryKey: productsQuery.queryKey });
+      await qc.invalidateQueries({ queryKey: ["products"] });
       toast.success("Photo uploaded");
     } catch {
       toast.error("Upload failed. Try a smaller JPG or PNG.");
