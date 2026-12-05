@@ -28,7 +28,8 @@ function describe(brand: string, name: string, gender: string, notes: [string, s
 
 export async function loadMartHouse(): Promise<Product[]> {
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}data/marthouse.json`);
+    // "no-cache" re-checks with the server each visit, so catalogue updates show at once.
+    const res = await fetch(`${import.meta.env.BASE_URL}data/marthouse.json`, { cache: "no-cache" });
     if (!res.ok) return [];
     const rows = (await res.json()) as Row[];
     return rows.map(([id, brand, name, size, price, g, t, notes]) => {
