@@ -27,7 +27,7 @@ const BUNDLED = new Set<number>([
 
 /** The image to show: an uploaded image first, then the bundled photo, else null (placeholder). */
 /** Products with no photo of their own that use the Mart House photo (public/products/mh/e<id>.webp). */
-const FROM_MART_HOUSE = new Set<number>([88, 128, 145, 150, 166, 172, 174, 183, 187, 214, 250, 251, 252, 253, 255, 266, 271, 279, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]);
+const FROM_MART_HOUSE = new Set<number>([88, 128, 150, 166, 172, 174, 183, 187, 214, 250, 251, 252, 253, 255, 266, 271, 279, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]);
 
 export function productImage(p: Pick<Product, "id" | "image_url">): string | null {
   if (p.image_url) return p.image_url;
