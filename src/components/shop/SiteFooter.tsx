@@ -29,7 +29,7 @@ export function SiteFooter() {
         <div>
           <h3 className="mb-4 font-serif text-xl">Customer care</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            {[["shipping", "Shipping"], ["returns", "Returns"], ["privacy", "Privacy"], ["terms", "Terms"]].map(([k, l]) => (
+            {[["shipping", "Shipping"], ["privacy", "Privacy"], ["terms", "Terms"]].map(([k, l]) => (
               <li key={k}><Link to="/info/$page" params={{ page: k! }} className="hover:text-primary">{l}</Link></li>
             ))}
           </ul>

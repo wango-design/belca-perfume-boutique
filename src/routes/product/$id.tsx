@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Minus, Plus, RotateCcw, Truck } from "lucide-react";
+import { Minus, Plus, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -110,13 +110,6 @@ function ProductPage() {
               <div>
                 <p className="font-semibold">Estimated delivery</p>
                 <p className="text-muted-foreground">Usually 1 to 3 working days across the UAE</p>
-              </div>
-            </div>
-            <div className="mt-3 flex gap-3 rounded-2xl bg-secondary p-4 text-sm">
-              <RotateCcw className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="font-semibold">Returns</p>
-                <p className="text-muted-foreground">Unopened perfumes within 7 days</p>
               </div>
             </div>
             <ProductDetails p={p} />

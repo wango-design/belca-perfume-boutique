@@ -30,15 +30,6 @@ const PAGES: Record<string, InfoPage> = {
       { h: "Tracking your order", p: "Message us on WhatsApp with your name and we will update you on your delivery." },
     ],
   },
-  returns: {
-    title: "Returns",
-    intro: "For hygiene reasons, perfumes can only be returned unopened.",
-    sections: [
-      { h: "What can be returned", p: "Unopened perfumes in their original sealed packaging can be returned within 7 days of delivery." },
-      { h: "Damaged or wrong items", p: "If your order arrives damaged or is not what you ordered, contact us within 48 hours with a photo and we will make it right." },
-      { h: "How to return", p: "Message us on WhatsApp with your order details and we will arrange the return." },
-    ],
-  },
   privacy: {
     title: "Privacy",
     intro: `How ${SITE.name} handles your information.`,
@@ -56,7 +47,8 @@ const PAGES: Record<string, InfoPage> = {
       { h: "Prices", p: "Prices are in UAE dirhams (AED). Prices and availability are confirmed when we reply to your order." },
       { h: "Orders", p: "An order is confirmed once we have agreed the price, availability and delivery with you." },
       { h: "Products", p: "Product photos are for illustration. Packaging can vary slightly from the photos." },
-      { h: "Returns", p: "Returns follow our Returns policy." },
+      { h: "No returns", p: "All sales are final. We do not accept returns or exchanges, so please check your order carefully before confirming it." },
+      { h: "Damaged or wrong items", p: "If your order arrives damaged or is not what you ordered, contact us within 48 hours with a photo and we will sort it out." },
     ],
   },
 };
