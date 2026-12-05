@@ -5,7 +5,9 @@ import type { Product } from "./products";
  * excluding gift sets, body mists, miniatures and scents already in the shop.
  * Stored compactly in public/data/marthouse.json and loaded with the catalogue:
  * [id, brand, name, size_ml, price_aed | null, gender (0 Women, 1 Unisex, 2 Men), type (0 Designer, 1 Arabic), notes | 0]
- * A null price shows as "Price on request" (Mart House lists these as on request).
+ * Where Mart House has no price, the price comes from V Perfumes or Al Hajis Perfumes (the cheaper, 6 Dec 2026).
+ * Ids 29001+ are trending perfumes Mart House doesn't sell, priced from V Perfumes / Al Hajis.
+ * A null price shows as "Price on request".
  */
 type Row = [number, string, string, number | null, number | null, 0 | 1 | 2, 0 | 1, [string, string, string] | 0];
 

@@ -5,7 +5,7 @@ import { PRODUCT_EXTRAS } from "./product-extras";
 import { ADDED_PRODUCTS } from "./product-additions";
 import { loadMartHouse } from "./product-marthouse";
 import { productImage } from "./product-images";
-import { MART_HOUSE_PRICES } from "./product-marthouse-prices";
+import { MART_HOUSE_PRICES, OTHER_STORE_PRICES } from "./product-marthouse-prices";
 
 export type Product = {
   id: number;
@@ -71,7 +71,7 @@ async function loadAllProducts(): Promise<Product[]> {
     for (const p of added) ids.add(p.id);
     // Perfumes Mart House also sells take Mart House's price (and the bottle size that price is for).
     const priced = [...fromDb, ...added].map((p) => {
-      const mh = MART_HOUSE_PRICES[p.id];
+      const mh = MART_HOUSE_PRICES[p.id] ?? (p.price_aed == null ? OTHER_STORE_PRICES[p.id] : undefined);
       return mh ? { ...p, price_aed: mh[0], sale_price_aed: null, size_ml: mh[1] ?? p.size_ml } : p;
     });
     return [...priced, ...martHouse.filter((p) => !ids.has(p.id))];

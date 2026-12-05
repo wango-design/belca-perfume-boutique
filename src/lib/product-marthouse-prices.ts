@@ -142,3 +142,20 @@ export const MART_HOUSE_PRICES: Record<number, [number, number | null]> = {
   1009: [240, 50],
   1010: [355, 100],
 };
+
+/**
+ * Prices for perfumes Mart House doesn't price, from V Perfumes or Al Hajis Perfumes
+ * (whichever is cheaper, checked 6 Dec 2026). [price in AED, bottle size in ml]
+ */
+export const OTHER_STORE_PRICES: Record<number, [number, number | null]> = {
+  35: [180, 100],
+  51: [416, 90],
+  70: [209, 50],
+  76: [123, 100],
+  97: [311, 100],
+  127: [195, 100],
+  144: [171, 75],
+  152: [545, 75],
+  258: [74, 75],
+  274: [277, 100],
+};
